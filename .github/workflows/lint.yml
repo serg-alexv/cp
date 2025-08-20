@@ -1,0 +1,13 @@
+name: validate-mv3
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+jobs:
+  manifest-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifest.json exists
+        run: |
+          test -f manifest.json || (echo "manifest.json missing" && exit 1)

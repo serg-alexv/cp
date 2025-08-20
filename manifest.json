@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "Unified Chat Hub (FGT)",
+  "description": "Unified multi-platform chat with auto-translate to EN, Notice isolation, draggable UI, memory, and quality monitor.",
+  "version": "0.7.0",
+  "icons": {
+    "128": "assets/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*",
+    "https://api.openai.com/*",
+    "https://translation.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "service_worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "vendor/dom.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject/ui.html",
+        "inject/ui.css",
+        "inject/ui.js",
+        "connectors/connector_chaturbate.js",
+        "connectors/connector_twitch.js",
+        "connectors/connector_generic.js"
+      ],
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Unified Chat Hub (FGT)",
+    "default_popup": "inject/ui.html"
+  },
+  "options_page": "inject/ui.html",
+  "author": "FGT",
+  "homepage_url": "https://example.com/fgt"
+}

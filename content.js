@@ -1,0 +1,1 @@
+// v0.7 content script placeholder per spec.

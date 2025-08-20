@@ -1,0 +1,1 @@
+// v0.7 service worker placeholder per spec (omitted here for brevity in the re-pack).
