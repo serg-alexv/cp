@@ -1,0 +1,8 @@
+8b3505881cb7c7736282625ef826fef16906add0cba5a72031e1aabef3dcd73a  net-reality-audit.sh
+
+Decode source payload with:
+  base64 -D net-reality-audit.sh.gz.b64 | gunzip > net-reality-audit.sh
+or on GNU coreutils:
+  base64 -d net-reality-audit.sh.gz.b64 | gunzip > net-reality-audit.sh
+
+Then verify SHA-256 before execution.
