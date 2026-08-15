@@ -16,12 +16,15 @@ Use the Mac named `mio` first. The known router candidate is `root@192.168.1.1`.
 
 ## Required actions
 
-1. Fetch the sibling `net-reality-audit.sh` from this directory after it is committed.
-2. Verify its SHA-256 against `EXPECTED_SHA256.txt` in this directory.
-3. Run it locally on `mio` with router inspection enabled where existing SSH authorization works.
-4. Do not change network configuration. The probe is intended to be read-only.
-5. Preserve the generated evidence directory and `.tar.gz` bundle locally.
-6. Independently inspect the result before reporting. In particular, verify:
+1. Fetch sibling `net-reality-audit.sh.gz.b64` and `EXPECTED_SHA256.txt` from this directory.
+2. Decode the probe locally:
+   - macOS: `base64 -D net-reality-audit.sh.gz.b64 | gunzip > net-reality-audit.sh`
+   - GNU: `base64 -d net-reality-audit.sh.gz.b64 | gunzip > net-reality-audit.sh`
+3. Verify the decoded script SHA-256 against `EXPECTED_SHA256.txt`. Expected probe SHA-256 is `8b3505881cb7c7736282625ef826fef16906add0cba5a72031e1aabef3dcd73a`.
+4. Run it locally on `mio` with router inspection enabled where existing SSH authorization works.
+5. Do not change network configuration. The probe is intended to be read-only.
+6. Preserve the generated evidence directory and `.tar.gz` bundle locally.
+7. Independently inspect the result before reporting. In particular, verify:
    - direct public egress identity;
    - host route/proxy/VPN/TUN state;
    - macOS proxy and PF state;
@@ -35,8 +38,8 @@ Use the Mac named `mio` first. The known router candidate is `root@192.168.1.1`.
    - TLS/SNI and application-layer GETs;
    - YouTube media-plane / googlevideo if `yt-dlp` is available;
    - host direct egress equals router direct egress.
-7. If there is any hidden bypass, tunnel, alternate egress, or transparent traffic manipulation, report it explicitly instead of calling the path unfiltered.
-8. Do not claim that every endpoint on the Internet is reachable. Scope the conclusion to the observed access path and tested matrix.
+8. If there is any hidden bypass, tunnel, alternate egress, or transparent traffic manipulation, report it explicitly instead of calling the path unfiltered.
+9. Do not claim that every endpoint on the Internet is reachable. Scope the conclusion to the observed access path and tested matrix.
 
 ## Target matrix
 
